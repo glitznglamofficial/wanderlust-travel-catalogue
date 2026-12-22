@@ -1,0 +1,6 @@
+{
+  "name": "WANDERLUST — Explore Beyond Boundaries",
+  "description": "Luxury 3D expedition planning, architectural sanctuaries, curated travel packages, and editorial field dispatches across six continents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

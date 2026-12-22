@@ -1,0 +1,6 @@
+# robots.txt for WANDERLUST
+User-agent: *
+Allow: /
+
+# Update domain to match your production host when deploying
+Sitemap: https://wanderlust.travel/sitemap.xml

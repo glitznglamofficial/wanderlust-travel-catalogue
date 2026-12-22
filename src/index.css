@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand & Accent Colors */
+  --color-electric-blue: #0066FF;
+  --color-turquoise: #00D2D3;
+  --color-sunset-orange: #FF6B35;
+  --color-coral: #FF4D6D;
+  --color-lavender: #A78BFA;
+  --color-deep-navy: #0A122A;
+
+  /* Light Palette Tokens */
+  --color-light-primary: #003D9B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0052CC;
+  --color-light-on-primary-container: #C4D2FF;
+  --color-light-secondary: #00677D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #50D9FE;
+  --color-light-on-secondary-container: #005C70;
+  --color-light-tertiary: #7D2400;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #A53300;
+  --color-light-on-tertiary-container: #FFC6B4;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FAF8FF;
+  --color-light-on-background: #131A33;
+  --color-light-surface: #FAF8FF;
+  --color-light-surface-dim: #D2D9FA;
+  --color-light-surface-bright: #FAF8FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F3FF;
+  --color-light-surface-container: #EBEDFF;
+  --color-light-surface-container-high: #E3E7FF;
+  --color-light-surface-container-highest: #DBE1FF;
+  --color-light-on-surface: #131A33;
+  --color-light-surface-variant: #DFE2F3;
+  --color-light-on-surface-variant: #434654;
+  --color-light-outline: #737685;
+  --color-light-outline-variant: #C3C6D6;
+  --color-light-inverse-surface: #282F49;
+  --color-light-inverse-on-surface: #EFF0FF;
+  --color-light-inverse-primary: #B2C5FF;
+
+  /* Dark Palette Tokens */
+  --color-dark-primary: #B2C5FF;
+  --color-dark-on-primary: #002B73;
+  --color-dark-primary-container: #0052CC;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #4CD6FB;
+  --color-dark-on-secondary: #003642;
+  --color-dark-secondary-container: #00B2D6;
+  --color-dark-on-secondary-container: #00242E;
+  --color-dark-tertiary: #FFB59D;
+  --color-dark-on-tertiary: #5D1900;
+  --color-dark-tertiary-container: #A53300;
+  --color-dark-on-tertiary-container: #FFDAD0;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #0A122A;
+  --color-dark-on-background: #EFF0FF;
+  --color-dark-surface: #0A122A;
+  --color-dark-surface-dim: #050D25;
+  --color-dark-surface-bright: #313852;
+  --color-dark-surface-container-lowest: #050D25;
+  --color-dark-surface-container-low: #131A33;
+  --color-dark-surface-container: #171E37;
+  --color-dark-surface-container-high: #212942;
+  --color-dark-surface-container-highest: #2C344D;
+  --color-dark-on-surface: #EFF0FF;
+  --color-dark-surface-variant: #2C344D;
+  --color-dark-on-surface-variant: #C3C6D6;
+  --color-dark-outline: #8D90A0;
+  --color-dark-outline-variant: #434654;
+  --color-dark-inverse-surface: #DBE1FF;
+  --color-dark-inverse-on-surface: #131A33;
+  --color-dark-inverse-primary: #0C56D0;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-gutter-2xl: 48px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  /* Font Families */
+  --font-display: "Playfair", serif;
+  --font-headline: "Playfair", serif;
+  --font-title: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-label: "Poppins", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Type Scale */
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 76px;
+  --text-display-xl--letter-spacing: -1.5px;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 38px;
+  --text-display-xl-mobile--letter-spacing: -0.5px;
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 48px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 22px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 18px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--letter-spacing: 0.5px;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.6px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Transitions */
+  --transition-duration-state-change: 180ms;
+  --transition-duration-card-tilt: 300ms;
+  --transition-duration-surface-enter: 500ms;
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-card-tilt: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-timing-function-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes driftCloud {
+  0%, 100% {
+    transform: translate3d(-16px, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, -6px, 0);
+  }
+}
+
+@keyframes flyPlane {
+  0% {
+    transform: translate3d(-40px, 16px, 0) rotate(-6deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(240px, -70px, 0) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spinGlobe {
+  0% {
+    transform: rotateY(0deg) rotateX(12deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(12deg);
+  }
+}
+
+@keyframes waveSlide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-28px, 4px, 0);
+  }
+}
+
+.anim-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.anim-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.anim-cloud {
+  animation: driftCloud 11s ease-in-out infinite;
+}
+
+.anim-plane {
+  animation: flyPlane 10s linear infinite;
+}
+
+.anim-wave {
+  animation: waveSlide 8s ease-in-out infinite;
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card-inner {
+  transform: translateZ(24px);
+}
+
+.globe-3d {
+  transform-style: preserve-3d;
+  animation: spinGlobe 18s linear infinite;
+}
+
+.globe-3d:hover {
+  animation-play-state: paused;
+}
+
+.globe-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(76, 214, 251, 0.45);
+  backface-visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float-slow,
+  .anim-float-reverse,
+  .anim-cloud,
+  .anim-plane,
+  .anim-wave,
+  .globe-3d {
+    animation: none !important;
+  }
+}
