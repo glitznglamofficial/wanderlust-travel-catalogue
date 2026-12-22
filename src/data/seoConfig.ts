@@ -90,7 +90,7 @@ export const TRUSTED_EXTERNAL_RESOURCES: Record<
 > = {
   switzerland: {
     label: 'Official Switzerland Tourism',
-    url: 'https://www.myswitzerland.com/en/',
+    url: 'https://www.myswitzerland.com/en-us/',
   },
   bali: {
     label: 'UNESCO Subak Cultural Landscape',

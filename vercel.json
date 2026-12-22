@@ -3,9 +3,10 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/explore", "destination": "/destinations", "permanent": true },
     { "source": "/explore-destinations", "destination": "/destinations", "permanent": true },
     { "source": "/blogs", "destination": "/stories", "permanent": true },
