@@ -4,7 +4,30 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const PLACEHOLDER_ORIGIN = 'https://wanderlust.travel';
+
+function resolveBuildSiteOrigin(): string {
+  const raw =
+    process.env.VITE_SITE_URL ||
+    process.env.SITE_URL ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    process.env.VERCEL_URL ||
+    '';
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  if (!trimmed) {
+    return PLACEHOLDER_ORIGIN;
+  }
+  const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    return new URL(withProtocol).origin;
+  } catch {
+    return PLACEHOLDER_ORIGIN;
+  }
+}
+
 export default defineConfig(() => {
+  const siteOrigin = resolveBuildSiteOrigin();
+
   return {
     plugins: [
       react(),
@@ -24,6 +47,30 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+        },
+      },
+      // Rewrites the placeholder domain in built static SEO files to the live
+      // deployment origin (e.g. Vercel's VERCEL_PROJECT_PRODUCTION_URL) so
+      // Google Search Console accepts every <loc> URL inside /sitemap.xml.
+      {
+        name: 'sync-site-origin',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error || siteOrigin === PLACEHOLDER_ORIGIN) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          for (const filename of ['sitemap.xml', 'robots.txt', 'index.html']) {
+            const filePath = path.join(distDir, filename);
+            if (!fs.existsSync(filePath)) {
+              continue;
+            }
+            const original = fs.readFileSync(filePath, 'utf8');
+            const updated = original.replaceAll(PLACEHOLDER_ORIGIN, siteOrigin);
+            if (updated !== original) {
+              fs.writeFileSync(filePath, updated, 'utf8');
+            }
           }
         },
       },
