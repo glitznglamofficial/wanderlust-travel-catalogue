@@ -2,16 +2,20 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 
 const PLACEHOLDER_ORIGIN = 'https://wanderlust.travel';
 
-function resolveBuildSiteOrigin(): string {
+function resolveBuildSiteOrigin(env: Record<string, string>): string {
   const raw =
     process.env.VITE_SITE_URL ||
+    env.VITE_SITE_URL ||
     process.env.SITE_URL ||
+    env.SITE_URL ||
     process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    env.VERCEL_PROJECT_PRODUCTION_URL ||
     process.env.VERCEL_URL ||
+    env.VERCEL_URL ||
     '';
   const trimmed = raw.trim().replace(/\/+$/, '');
   if (!trimmed) {
@@ -25,8 +29,10 @@ function resolveBuildSiteOrigin(): string {
   }
 }
 
-export default defineConfig(() => {
-  const siteOrigin = resolveBuildSiteOrigin();
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const siteOrigin = resolveBuildSiteOrigin(env);
+  const isVercelBuild = process.env.VERCEL === '1' || env.VERCEL === '1';
 
   return {
     plugins: [
@@ -53,14 +59,25 @@ export default defineConfig(() => {
       // Rewrites the placeholder domain in built static SEO files to the live
       // deployment origin (e.g. Vercel's VERCEL_PROJECT_PRODUCTION_URL) so
       // Google Search Console accepts every <loc> URL inside /sitemap.xml.
+      // If running on Vercel without any URL env var, remove dist/sitemap.xml
+      // so vercel.json routes /sitemap.xml to the dynamic /api/sitemap handler.
       {
         name: 'sync-site-origin',
         apply: 'build',
         closeBundle(error?: Error): void {
-          if (error || siteOrigin === PLACEHOLDER_ORIGIN) {
+          if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
+          if (siteOrigin === PLACEHOLDER_ORIGIN) {
+            if (isVercelBuild) {
+              const distSitemap = path.join(distDir, 'sitemap.xml');
+              if (fs.existsSync(distSitemap)) {
+                fs.unlinkSync(distSitemap);
+              }
+            }
+            return;
+          }
           for (const filename of ['sitemap.xml', 'robots.txt', 'index.html']) {
             const filePath = path.join(distDir, filename);
             if (!fs.existsSync(filePath)) {
